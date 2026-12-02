@@ -23,9 +23,6 @@ export interface ProjectRow {
   gallery: string[];
   tech_stack: Project['techStack'];
   features: Project['features'];
-  live_url: string | null;
-  github_web_url: string | null;
-  github_mobile_url: string | null;
 }
 
 export const rowToProject = (row: ProjectRow): Project => ({
@@ -42,7 +39,4 @@ export const rowToProject = (row: ProjectRow): Project => ({
   gallery: row.gallery,
   techStack: row.tech_stack,
   features: row.features,
-  liveUrl: row.live_url ?? undefined,
-  githubWebUrl: row.github_web_url ?? undefined,
-  githubMobileUrl: row.github_mobile_url ?? undefined,
 });

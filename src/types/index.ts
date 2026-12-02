@@ -32,11 +32,6 @@ export interface Project {
   techStack: TechStackItem[];
   /** Highlighted capabilities shown in the detail-page "Main Features" section. */
   features: ProjectFeature[];
-  liveUrl?: string;
-  /** GitHub repo for the web/frontend codebase. */
-  githubWebUrl?: string;
-  /** GitHub repo for the mobile codebase. */
-  githubMobileUrl?: string;
 }
 
 export interface ExperienceEntry {

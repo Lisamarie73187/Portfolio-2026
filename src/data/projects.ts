@@ -11,9 +11,9 @@ export const projects: Project[] = [
     role: 'Solo developer',
     projectType: 'Personal Project',
     tags: ['React', 'TypeScript', 'Vite', 'Supabase', 'Mapbox', 'AI SDK'],
-    homeImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/wanderlist/thumbnail.png',
-    coverImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/wanderlist/thumbnail.png',
-    gallery: ['https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/wanderlist/wanderlistFeatureOne.png', 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/wanderlist/WanderlistTwo.png'],
+    homeImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/wanderlist/thumbnail.jpg',
+    coverImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/wanderlist/thumbnail.jpg',
+    gallery: ['https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/wanderlist/wanderlistFeatureOne.jpg', 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/wanderlist/WanderlistTwo.jpg'],
     techStack: [
       {
         name: 'React 19 + TypeScript (strict)',
@@ -63,8 +63,6 @@ export const projects: Project[] = [
         description: 'Rate places you\'ve added to help a group converge on a final plan, visible to every collaborator.',
       },
     ],
-    liveUrl: 'https://www.wanderlist.dev',
-    githubWebUrl: 'https://github.com/Lisamarie73187/Winery-Itinerary-',
   },
   {
   slug: 'open-mind-chat',
@@ -76,8 +74,8 @@ export const projects: Project[] = [
   role: 'Solo Designer & Developer',
   projectType: 'Personal Project',
   tags: ['React Native', 'React','TypeScript', 'Next.js', 'OpenAI'],
-  coverImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/OpenMindChat/PSMainImage.png',
-  gallery: ['https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/OpenMindChat/charsupport.png', 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/OpenMindChat/moodtrackingJournal.png'],
+  coverImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/OpenMindChat/PSMainImage.jpg',
+  gallery: ['https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/OpenMindChat/charsupport.jpg', 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/OpenMindChat/moodtrackingJournal.jpg'],
   techStack: [
     {
       name: 'React Native',
@@ -142,7 +140,6 @@ export const projects: Project[] = [
         'Soft backgrounds, rounded cards, and a gentle color palette create a safe, non-judgmental feel.',
     },
   ],
-  liveUrl: 'https://example.com',
 },
 {
     slug: 'golden-hour',
@@ -154,9 +151,9 @@ export const projects: Project[] = [
     role: 'Solo Designer & Developer',
     projectType: 'Personal Project',
     tags: ['React Native', 'TypeScript', 'Supabase'],
-    homeImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/Golden%2BHour/thumbnailGoldenHour.png',
-    coverImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/Golden%2BHour/First.png',
-    gallery: ['https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/Golden%2BHour/secondImage.png', 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/Golden%2BHour/ThirdImage.png', 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/Golden%2BHour/darkmode.png'],
+    homeImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/Golden%2BHour/thumbnailGoldenHour.jpg',
+    coverImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/Golden%2BHour/First.jpg',
+    gallery: ['https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/Golden%2BHour/secondImage.jpg', 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/Golden%2BHour/ThirdImage.jpg', 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/Golden%2BHour/darkmode.jpg'],
     techStack: [
     {
       name: 'React Native + TypeScript',
@@ -221,8 +218,6 @@ export const projects: Project[] = [
         'User-submitted photos, events, and venue suggestions all pass through admin review before going live.',
     },
   ],
-    liveUrl: 'https://example.com',
-    githubWebUrl: 'https://github.com',
   },
 {
   slug: 'gyft',
@@ -234,9 +229,9 @@ export const projects: Project[] = [
   projectType: 'Work',
   role: 'Software Engineer',
   tags: ['React Native', 'TypeScript', 'MobX', 'Node.js'],
-  homeImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/gyft/Gyft%2Bthumn.png',
-  coverImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/gyft/Gyft%2Bthumn.png',
-  gallery: ['https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/gyft/GyftFetaures.png','https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/gyft/GyftChat.png'],
+  homeImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/gyft/Gyft%2Bthumn.jpg',
+  coverImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/gyft/Gyft%2Bthumn.jpg',
+  gallery: ['https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/gyft/GyftFetaures.jpg','https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/gyft/GyftChat.jpg'],
   techStack: [
     {
       name: 'React Native',
@@ -289,11 +284,11 @@ export const projects: Project[] = [
   projectType: 'Work',
   role: 'Software Engineer',
   tags: ['React Native', 'React', 'iOS', 'Swift', 'Kotlin', 'Redux'],
-  homeImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/Petsmart/mobileAppThumbnail.png',
-  coverImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/Petsmart/mobileAppThumbnail.png',
+  homeImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/Petsmart/mobileAppThumbnail.jpg',
+  coverImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/Petsmart/mobileAppThumbnail.jpg',
   gallery: [
-    'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/Petsmart/PetsmartOneApp.png',
-    'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/Petsmart/petsmartservices.png',
+    'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/Petsmart/PetsmartOneApp.jpg',
+    'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/Petsmart/petsmartservices.jpg',
   ],
   techStack: [
     {
@@ -344,8 +339,6 @@ export const projects: Project[] = [
       description: 'Bridged React Native to native Swift and Kotlin modules where platform APIs were needed, with Redux managing cart, session, and checkout state across the app.',
     },
   ],
-  liveUrl: 'https://www.petsmart.com',
-  githubWebUrl: '',
 },
 {
   slug: 'meal-prep',
@@ -357,12 +350,12 @@ export const projects: Project[] = [
   role: 'Solo Designer & Developer',
   projectType: 'Personal Project',
   tags: ['React', 'TypeScript', 'Vite', 'Supabase', 'Anthropic API'],
-  homeImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/meal-prep/MealPlannerOne.png',
-  coverImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/meal-prep/MealPlannerOne.png',
+  homeImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/meal-prep/MealPlannerOne.jpg',
+  coverImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/meal-prep/MealPlannerOne.jpg',
   gallery: [
-    'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/meal-prep/MealPlannerTwo.png',
-    'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/meal-prep/MealPlannerThree.png',
-    'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/meal-prep/MealPlannerfour.png',
+    'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/meal-prep/MealPlannerTwo.jpg',
+    'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/meal-prep/MealPlannerThree.jpg',
+    'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/meal-prep/MealPlannerfour.jpg',
   ],
   techStack: [
     { name: 'React 19 + TypeScript' },
@@ -415,6 +408,5 @@ export const projects: Project[] = [
         'Shared recommended recipes can only be changed by admins. Editing one gives you your own copy, and you can hide recipes you never want to see again.',
     },
   ],
-  githubWebUrl: 'https://github.com/Lisamarie73187/Meal-prep-planner',
 }
 ];

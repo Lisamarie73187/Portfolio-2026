@@ -5,6 +5,7 @@ import { Tag } from '@/components/Tag';
 import { TechStack } from './TechStack';
 import { FeatureList } from './FeatureList';
 import { useProjectDetail } from './useProjectDetail';
+import { optimizedSrc, optimizedSrcSet } from '@/utils/optimizedImage';
 
 export const ProjectDetail = () => {
   const { project, prev, next } = useProjectDetail();
@@ -60,9 +61,13 @@ export const ProjectDetail = () => {
             {images.map((src, i) => (
               <div key={src} className="overflow-hidden rounded-2xl border border-ink/10">
                 <img
-                  src={src}
+                  src={optimizedSrc(src)}
+                  srcSet={optimizedSrcSet(src)}
+                  sizes="(min-width: 1024px) 60vw, 100vw"
                   alt={`${project.title} screenshot ${i + 1}`}
                   loading={i === 0 ? undefined : 'lazy'}
+                  fetchPriority={i === 0 ? 'high' : undefined}
+                  decoding="async"
                   className="w-full"
                 />
               </div>
@@ -83,30 +88,6 @@ export const ProjectDetail = () => {
 
             <TechStack items={project.techStack} />
             <FeatureList features={project.features} />
-
-            {(project.liveUrl || project.githubWebUrl || project.githubMobileUrl) && (
-              <section aria-labelledby="links-heading">
-                <h2
-                  id="links-heading"
-                  className="text-xs font-semibold uppercase tracking-wider text-primary"
-                >
-                  Links
-                </h2>
-                <div className="mt-4 flex flex-wrap gap-3">
-                  {project.liveUrl && <Button href={project.liveUrl}>Visit live site ↗</Button>}
-                  {project.githubWebUrl && (
-                    <Button href={project.githubWebUrl} variant="outline">
-                      Web code
-                    </Button>
-                  )}
-                  {project.githubMobileUrl && (
-                    <Button href={project.githubMobileUrl} variant="outline">
-                      Mobile code
-                    </Button>
-                  )}
-                </div>
-              </section>
-            )}
           </div>
         </div>
 

@@ -4,5 +4,22 @@
   "buildCommand": "vite build",
   "devCommand": "vite --port $PORT",
   "outputDirectory": "dist",
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
+  "rewrites": [
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "images": {
+    "sizes": [640, 960, 1280, 1920],
+    "qualities": [75],
+    "formats": ["image/avif", "image/webp"],
+    "minimumCacheTTL": 31536000,
+    "remotePatterns": [
+      {
+        "protocol": "https",
+        "hostname": "5tnfvadd5pltgapk.public.blob.vercel-storage.com"
+      }
+    ]
+  }
 }
