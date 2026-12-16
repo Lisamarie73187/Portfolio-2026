@@ -8,14 +8,14 @@ export const resume: ResumeData = {
     {
       company: 'American Autonomy',
       role: 'Software Engineer',
-      period: 'January 2025 — Present',
+      period: 'January 2025 — December 2026',
       location: 'Remote',
       highlights: [
-        'Own the design and development of features across AcreConnect and an agricultural drone operations platform, translating complex workflows into intuitive interfaces using React and TypeScript.',
-        'Lead features from requirements through UX/UI design, frontend implementation, backend integration, testing, and production delivery.',
-        'Collaborate on Kotlin services, PostgreSQL data models, and APIs to deliver cohesive, end-to-end product experiences.',
-        'Drive feature planning by clarifying ambiguous requirements, defining scope, making technical tradeoffs, and translating product needs into actionable engineering stories.',
-        'Develop AI-assisted engineering workflows using Claude Code and Paperclip.io to accelerate planning, implementation, and testing while maintaining code quality.',
+        'Collaborated with stakeholders to define product requirements, design user workflows, and deliver complex features using React and TypeScript.',
+        'Led end-to-end development of regulatory reporting features, reducing manual workflows by enhancing chemical API integrations, automating data population, and implementing state-specific compliance logic.',
+        'Designed and built a dashboard prototype during a team hackathon that was adopted for production, then owned its full-stack development through launch.',
+        'Developed Kotlin services, REST APIs, and PostgreSQL data models to support complex operational workflows.',
+        'Streamlined feature planning by building an AI-powered tool that converts product requirements into structured Jira epics and user stories, reducing manual effort.',
       ],
     },
     {
@@ -24,9 +24,9 @@ export const resume: ResumeData = {
       period: 'August 2022 — December 2024',
       location: 'Remote',
       highlights: [
-        "Contributed to the development of SOAP Notes 2.0, building React and TypeScript user interfaces and scalable Node.js, Express, and SQL services for a modern healthcare platform.",
-        "Earned 3rd place in a company-wide hackathon by building real-time collaborative patient form editing with WebSockets, enabling multiple clinicians to edit the same form simultaneously.",
-        "Increased unit and integration test coverage from 45% to 75% by identifying testing gaps and writing comprehensive Jest test suites, improving code quality and reducing regressions.",
+        'Developed full-stack clinical documentation features for SOAP Notes 2.0 using React, TypeScript, Node.js, Express, and REST APIs.',
+        'Increased unit and integration test coverage from 45% to 75% by expanding Jest test suites.',
+        'Placed third in a company-wide hackathon by building a real-time collaborative editing prototype using WebSockets.',
       ],
     },
     {
@@ -35,38 +35,38 @@ export const resume: ResumeData = {
       period: 'December 2018 — July 2022',
       location: 'Phoenix, Arizona',
       highlights: [
-        "Drove the development of a reusable UI component library and design system, establishing consistent interface patterns and improving development efficiency.",
-        "Built and launched PetSmart's iOS and Android e-commerce application as part of a three-person React Native engineering team.",
-        "Implemented customer-facing features including Apple Pay, curbside pickup, delivery integrations, and loyalty experiences.",
-        "Mentored engineers through the formal mentorship program and received the team's MVP Award for versatility across web and mobile engineering.",
+        "Built and launched PetSmart's iOS and Android e-commerce app as part of a three-engineer React Native team.",
+        'Drove development of a reusable component library and design system using Storybook and shared theming.',
+        'Mentored an engineer through a formal mentorship program.',
+        "Received the team's MVP Award in recognition of versatility and technical contributions across multiple web and mobile platforms.",
       ],
     },
     {
       company: 'STYR Labs',
-      role: 'Software Engineer',
+      role: 'Jr. Full Stack Developer',
       period: 'April 2018 — November 2018',
       location: 'Phoenix, Arizona',
       highlights: [
-        'Owned UX/UI design and React Native development for a mobile nutrition and pregnancy tracking application, taking the product from concept to production on a five-person startup team.',
+        'Led UX/UI design and React Native development of a pregnancy and nutrition tracking app, taking the product from concept to launch within a five-person startup.',
       ],
     },
   ],
   skills: [
     {
       label: 'Frontend',
-      skills: ['React', 'React Native', 'TypeScript', 'Redux', 'Next.js', 'Tailwind CSS', 'Sass', 'Responsive UI'],
+      skills: ['React', 'TypeScript', 'JavaScript', 'React Native', 'Next.js', 'Vite', 'Redux'],
     },
     {
-      label: 'Backend and APIs',
-      skills: ['Node.js', 'Express', 'Kotlin', 'REST', 'PostgreSQL', 'SQL', 'WebSockets'],
+      label: 'Backend',
+      skills: ['Node.js', 'Express', 'Kotlin', 'PostgreSQL', 'REST APIs'],
     },
     {
-      label: 'Design',
-      skills: ['UX/UI Design', 'Figma', 'Design Systems', 'Reusable Components', 'UI Prototyping'],
+      label: 'Testing & Delivery',
+      skills: ['Jest', 'Vitest', 'Playwright', 'React Testing Library', 'Git', 'CI/CD'],
     },
     {
-      label: 'AI tooling',
-      skills: ['Claude', 'Claude Code', 'Cursor', 'Paperclip.io'],
+      label: 'AI & Development',
+      skills: ['Claude Code', 'Cursor', 'AI Skills', 'Agentic Workflows'],
     },
   ],
   education: [
