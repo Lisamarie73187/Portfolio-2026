@@ -35,7 +35,7 @@ export const resume: ResumeData = {
       period: 'December 2018 — July 2022',
       location: 'Phoenix, Arizona',
       highlights: [
-        "Built and launched PetSmart's iOS and Android e-commerce app as part of a three-engineer React Native team.",
+        "Built and launched PetSmart's iOS and Android e-commerce app as part of a three-person React Native team.",
         'Drove development of a reusable component library and design system using Storybook and shared theming.',
         'Mentored an engineer through a formal mentorship program.',
         "Received the team's MVP Award in recognition of versatility and technical contributions across multiple web and mobile platforms.",
@@ -54,19 +54,19 @@ export const resume: ResumeData = {
   skills: [
     {
       label: 'Frontend',
-      skills: ['React', 'TypeScript', 'JavaScript', 'React Native', 'Next.js', 'Vite', 'Redux'],
+      skills: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'HTML5', 'CSS', 'React Native', 'Vite', 'TanStack Query', 'Redux Toolkit'],
     },
     {
-      label: 'Backend',
-      skills: ['Node.js', 'Express', 'Kotlin', 'PostgreSQL', 'REST APIs'],
+      label: 'UI & Design',
+      skills: ['Tailwind CSS', 'Sass', 'Responsive Design', 'Figma', 'Design Systems', 'Storybook'],
     },
     {
-      label: 'Testing & Delivery',
-      skills: ['Jest', 'Vitest', 'Playwright', 'React Testing Library', 'Git', 'CI/CD'],
+      label: 'Backend & Testing',
+      skills: ['Node.js', 'REST APIs', 'PostgreSQL', 'Jest', 'Vitest', 'Playwright', 'Git', 'CI/CD'],
     },
     {
       label: 'AI & Development',
-      skills: ['Claude Code', 'Cursor', 'AI Skills', 'Agentic Workflows'],
+      skills: ['Cursor', 'Claude Code', 'AI Skills', 'Agentic Workflows'],
     },
   ],
   education: [
