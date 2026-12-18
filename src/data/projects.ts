@@ -4,7 +4,7 @@ export const projects: Project[] = [
   {
     slug: 'wanderlist',
     title: 'WanderList',
-    tagline: 'AI-assisted trip planning with a live map, built for real travel, not toy demos.',
+    tagline: 'AI-assisted trip planning with a live map, built for real travel.',
     description:
       'A full-stack travel itinerary app for planning multi-day trips: drag-and-drop scheduling, a live Mapbox view with driving routes, shared/collaborative trips, budget splitting, and an AI-powered discovery panel that suggests real places using Google Places data, ranked and explained by an LLM.',
     year: 2026,
