@@ -88,6 +88,24 @@ export const ProjectDetail = () => {
 
             <TechStack items={project.techStack} />
             <FeatureList features={project.features} />
+
+            {project.links && project.links.length > 0 && (
+              <section aria-labelledby="links-heading">
+                <h2
+                  id="links-heading"
+                  className="text-xs font-semibold uppercase tracking-wider text-primary"
+                >
+                  Links
+                </h2>
+                <div className="mt-4 flex flex-wrap gap-3">
+                  {project.links.map((link) => (
+                    <Button key={link.url} href={link.url} variant="outline">
+                      {link.label} ↗
+                    </Button>
+                  ))}
+                </div>
+              </section>
+            )}
           </div>
         </div>
 

@@ -12,6 +12,12 @@ export interface ProjectFeature {
   description: string;
 }
 
+export interface ProjectLink {
+  /** Button text, e.g. "View code on GitHub". */
+  label: string;
+  url: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -32,6 +38,8 @@ export interface Project {
   techStack: TechStackItem[];
   /** Highlighted capabilities shown in the detail-page "Main Features" section. */
   features: ProjectFeature[];
+  /** Optional external links (repo, app store, live site) shown on the detail page. */
+  links?: ProjectLink[];
 }
 
 export interface ExperienceEntry {

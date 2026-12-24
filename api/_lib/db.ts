@@ -23,6 +23,7 @@ export interface ProjectRow {
   gallery: string[];
   tech_stack: Project['techStack'];
   features: Project['features'];
+  links: Project['links'];
 }
 
 export const rowToProject = (row: ProjectRow): Project => ({
@@ -39,4 +40,5 @@ export const rowToProject = (row: ProjectRow): Project => ({
   gallery: row.gallery,
   techStack: row.tech_stack,
   features: row.features,
+  links: row.links ?? undefined,
 });

@@ -30,13 +30,13 @@ export const upsertProject = async (
     insert into projects (
       slug, title, tagline, description, year, role, project_type, tags,
       cover_image, home_image, gallery, tech_stack, features,
-      sort_order
+      links, sort_order
     ) values (
       ${p.slug}, ${p.title}, ${p.tagline}, ${p.description}, ${p.year}, ${p.role},
       ${p.projectType ?? null}, ${JSON.stringify(p.tags)}, ${p.coverImage}, ${p.homeImage ?? null},
       ${JSON.stringify(p.gallery)}, ${JSON.stringify(p.techStack)},
       ${JSON.stringify(p.features)},
-      ${sortOrder}
+      ${JSON.stringify(p.links ?? [])}, ${sortOrder}
     )
     on conflict (slug) do update set
       title             = excluded.title,
@@ -51,6 +51,7 @@ export const upsertProject = async (
       gallery           = excluded.gallery,
       tech_stack        = excluded.tech_stack,
       features          = excluded.features,
+      links             = excluded.links,
       sort_order        = excluded.sort_order
   `;
 };

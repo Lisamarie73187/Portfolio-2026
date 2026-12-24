@@ -11,6 +11,10 @@ export const projects: Project[] = [
     role: 'Solo developer',
     projectType: 'Personal Project',
     tags: ['React', 'TypeScript', 'Vite', 'Supabase', 'Mapbox', 'AI SDK'],
+    links: [
+      { label: 'Visit live site', url: 'https://www.wanderlist.dev/' },
+      { label: 'View code on GitHub', url: 'https://github.com/Lisamarie73187/Wanderlist' },
+    ],
     homeImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/wanderlist/thumbnail.jpg',
     coverImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/wanderlist/thumbnail.jpg',
     gallery: ['https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/wanderlist/wanderlistFeatureOne.jpg', 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/wanderlist/WanderlistTwo.jpg'],
@@ -279,11 +283,15 @@ export const projects: Project[] = [
   title: 'PetSmart',
   tagline: 'Shipping ecommerce, curbside, and loyalty features to millions of pet parents on PetSmart\'s mobile app.',
   description:
-    'Cross-platform mobile work on PetSmart\'s consumer app across iOS and Android. Part of a small team building the React Native ecommerce experience — browsing, cart, and checkout — plus ongoing maintenance and testing of the in-store Services app. Delivered curbside and DoorDash integrations during 2020 to support contactless shopping, added Apple Pay checkout, and wired up the Treats loyalty program so points earn and redeem inline.',
+    'Cross-platform mobile work on PetSmart\'s consumer app across iOS and Android. Part of a small team building the React Native ecommerce experience, browsing, cart, and checkout, plus ongoing maintenance and testing of the in-store Services app. Delivered curbside and DoorDash integrations during 2020 to support contactless shopping, added Apple Pay checkout, and wired up the Treats loyalty program so points earn and redeem inline.',
   year: '2018–2022',
   projectType: 'Work',
   role: 'Software Engineer',
   tags: ['React Native', 'React', 'iOS', 'Swift', 'Kotlin', 'Redux'],
+  links: [
+    { label: 'PetSmart iOS app', url: 'https://apps.apple.com/us/app/petsmart/id1175467091' },
+    { label: 'PetSmart Services', url: 'https://services.petsmart.com/' },
+  ],
   homeImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/Petsmart/mobileAppThumbnail.jpg',
   coverImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/Petsmart/mobileAppThumbnail.jpg',
   gallery: [
@@ -341,71 +349,63 @@ export const projects: Project[] = [
   ],
 },
 {
-  slug: 'meal-prep',
-  title: 'Meal Prep Planner',
-  tagline: 'Pick recipes, set nutrition targets, and get a grocery list.',
+  slug: 'etsy-listing-connector',
+  title: 'Etsy Listing Connector',
+  tagline: 'A Claude connector that turns your digital downloads into draft Etsy listings.',
   description:
-    'A meal-prep planner that turns your nutrition goals into a weekly plan. Set calorie and macro targets, choose recipes for each meal, and get a combined grocery list. Portions can be adjusted automatically to hit your numbers. Anyone can plan without an account, and an account saves the plan, your own recipes, and your preferences.',
+    'A custom connector for Claude that creates draft Etsy listings from a chat. Claude hands you a signed upload link, you add your download files and pick listing photos, and Claude writes the title, description and tags, then creates the draft in your shop. Mockup photos are rendered in the browser from your design, and nothing goes live until you publish on Etsy.',
   year: 2026,
-  role: 'Solo Designer & Developer',
+  role: 'Solo Developer',
   projectType: 'Personal Project',
-  tags: ['React', 'TypeScript', 'Vite', 'Supabase', 'Anthropic API'],
-  homeImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/meal-prep/MealPlannerOne.jpg',
-  coverImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/meal-prep/MealPlannerOne.jpg',
-  gallery: [
-    'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/meal-prep/MealPlannerTwo.jpg',
-    'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/meal-prep/MealPlannerThree.jpg',
-    'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/meal-prep/MealPlannerfour.jpg',
-  ],
+  tags: ['TypeScript', 'Cloudflare Workers', 'MCP', 'Etsy API'],
+  homeImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/etsy-listing-connector/EtsyConnectorOne.jpg',
+  coverImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/etsy-listing-connector/EtsyConnectorOne.jpg',
+  gallery: ['https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/etsy-listing-connector/EtsyConnectorTwo.jpg'],
+  links: [{ label: 'View code on GitHub', url: 'https://github.com/Lisamarie73187/etsy-listing-connector' }],
   techStack: [
-    { name: 'React 19 + TypeScript' },
-    { name: 'Vite + React Router' },
-    { name: 'Supabase (Postgres, Auth, Storage, Row Level Security)' },
-    { name: 'Supabase Edge Functions' },
-    { name: 'Anthropic API (Claude)' },
-    { name: 'Vitest' },
-    { name: 'Vercel' },
+    { name: 'TypeScript + Hono' },
+    { name: 'Cloudflare Workers' },
+    { name: 'Model Context Protocol (MCP) server with OAuth' },
+    { name: 'Cloudflare Durable Objects, KV and R2' },
+    { name: 'Etsy Open API v3 (OAuth 2.0 + PKCE)' },
+    { name: 'Canvas + pdf.js for in-browser mockups' },
+    { name: 'Vitest in the Workers runtime + GitHub Actions CI' },
   ],
   features: [
     {
-      title: 'Nutrition Targets',
+      title: 'Chat-Driven Listings',
       description:
-        'Set calories, protein, carbs and fat for each meal. The numbers stay linked (4/4/9 calories per gram), so changing one updates the others.',
+        'Start a listing by asking Claude. Eight MCP tools cover upload links, category search, and creating, updating, listing and deleting drafts, all inside the conversation.',
     },
     {
-      title: 'Smart Recipe Suggestions',
+      title: 'Browser Upload Page',
       description:
-        'Each meal starts with six ranked options based on your targets, diet, dislikes and what you already have. "Browse all recipes" opens the full list on the same page.',
+        'Add up to five download files, choose the design page used for photos, and pick which listing photos to include. Links are HMAC-signed and expire after 24 hours.',
     },
     {
-      title: 'Auto-Adjusted Portions',
+      title: 'In-Browser Mockups',
       description:
-        'Recipes can be scaled to land as close as possible to your macro targets, with the closest match flagged when a recipe can\'t hit all four.',
+        'Photos of your design framed on a wall, on a desk and on a tablet, plus a "what\'s included" card, are drawn with canvas in the browser, so the Worker needs no image library.',
     },
     {
-      title: 'Diet Filters',
+      title: 'AI-Written Copy',
       description:
-        'Vegetarian, vegan, pescatarian, dairy-free and gluten-free filters, plus ingredients to avoid, applied as hard filters on every suggestion.',
+        'Claude looks at the design and writes the title, description and tags, picks a category, and shows everything for approval first. Etsy\'s length and character rules are checked again in code before anything is sent.',
     },
     {
-      title: 'Grocery List',
+      title: 'Safety',
       description:
-        'Combines every ingredient across your recipes and portions into one list, converted into sensible units.',
+        'Listings are created as drafts, and updates and deletes check that the listing is still a draft in your shop. If a photo or file fails to attach, the half-made draft is removed. Access is locked to the first account that signs in.',
     },
     {
-      title: 'Plan Without an Account',
+      title: 'Durable State',
       description:
-        'Signed-out visitors can build a full plan that lives in the browser. An account is only needed to save it.',
+        'Durable Objects refresh Etsy\'s rotating tokens one request at a time and stop two requests from creating duplicate listings.',
     },
     {
-      title: 'AI Recipe Parser',
+      title: 'Tested Worker',
       description:
-        'A Supabase Edge Function uses Claude to turn a recipe into structured ingredients, with per-person and daily limits on AI use.',
-    },
-    {
-      title: 'Your Own Recipes',
-      description:
-        'Shared recommended recipes can only be changed by admins. Editing one gives you your own copy, and you can hide recipes you never want to see again.',
+        'Tests run inside the Workers runtime against local Durable Objects, KV and R2 with Etsy faked, and CI runs them on pushes to main and on pull requests.',
     },
   ],
 }

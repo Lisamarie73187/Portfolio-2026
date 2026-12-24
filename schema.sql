@@ -24,4 +24,6 @@ create table if not exists projects (
   sort_order        integer not null default 0
 );
 
+alter table projects add column if not exists links jsonb not null default '[]'::jsonb;
+
 create index if not exists projects_sort_order_idx on projects (sort_order);
