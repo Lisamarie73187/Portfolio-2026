@@ -69,6 +69,67 @@ export const projects: Project[] = [
     ],
   },
   {
+  slug: 'etsy-listing-connector',
+  title: 'Etsy Listing Connector',
+  tagline: 'A Claude connector that turns your digital downloads into draft Etsy listings.',
+  description:
+    'A custom connector for Claude that creates draft Etsy listings from a chat. Claude hands you a signed upload link, you add your download files and pick listing photos, and Claude writes the title, description and tags, then creates the draft in your shop. Mockup photos are rendered in the browser from your design, and nothing goes live until you publish on Etsy.',
+  year: 2026,
+  role: 'Solo Developer',
+  projectType: 'Personal Project',
+  tags: ['TypeScript', 'Cloudflare Workers', 'MCP', 'Etsy API'],
+  homeImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/etsy-listing-connector/EtsyConnectorOne.jpg',
+  coverImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/etsy-listing-connector/EtsyConnectorOne.jpg',
+  gallery: ['https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/etsy-listing-connector/EtsyConnectorTwo.jpg'],
+  links: [{ label: 'View code on GitHub', url: 'https://github.com/Lisamarie73187/etsy-listing-connector' }],
+  techStack: [
+    { name: 'TypeScript + Hono' },
+    { name: 'Cloudflare Workers' },
+    { name: 'Model Context Protocol (MCP) server with OAuth' },
+    { name: 'Cloudflare Durable Objects, KV and R2' },
+    { name: 'Etsy Open API v3 (OAuth 2.0 + PKCE)' },
+    { name: 'Canvas + pdf.js for in-browser mockups' },
+    { name: 'Vitest in the Workers runtime + GitHub Actions CI' },
+  ],
+  features: [
+    {
+      title: 'Chat-Driven Listings',
+      description:
+        'Start a listing by asking Claude. Eight MCP tools cover upload links, category search, and creating, updating, listing and deleting drafts, all inside the conversation.',
+    },
+    {
+      title: 'Browser Upload Page',
+      description:
+        'Add up to five download files, choose the design page used for photos, and pick which listing photos to include. Links are HMAC-signed and expire after 24 hours.',
+    },
+    {
+      title: 'In-Browser Mockups',
+      description:
+        'Photos of your design framed on a wall, on a desk and on a tablet, plus a "what\'s included" card, are drawn with canvas in the browser, so the Worker needs no image library.',
+    },
+    {
+      title: 'AI-Written Copy',
+      description:
+        'Claude looks at the design and writes the title, description and tags, picks a category, and shows everything for approval first. Etsy\'s length and character rules are checked again in code before anything is sent.',
+    },
+    {
+      title: 'Safety',
+      description:
+        'Listings are created as drafts, and updates and deletes check that the listing is still a draft in your shop. If a photo or file fails to attach, the half-made draft is removed. Access is locked to the first account that signs in.',
+    },
+    {
+      title: 'Durable State',
+      description:
+        'Durable Objects refresh Etsy\'s rotating tokens one request at a time and stop two requests from creating duplicate listings.',
+    },
+    {
+      title: 'Tested Worker',
+      description:
+        'Tests run inside the Workers runtime against local Durable Objects, KV and R2 with Etsy faked, and CI runs them on pushes to main and on pull requests.',
+    },
+  ],
+},
+{
   slug: 'open-mind-chat',
   title: 'Open Mind Chat',
   tagline: 'A supportive space to reflect, chat, and check in with yourself.',
@@ -345,67 +406,6 @@ export const projects: Project[] = [
     {
       title: 'Native Bridging & Shared State',
       description: 'Bridged React Native to native Swift and Kotlin modules where platform APIs were needed, with Redux managing cart, session, and checkout state across the app.',
-    },
-  ],
-},
-{
-  slug: 'etsy-listing-connector',
-  title: 'Etsy Listing Connector',
-  tagline: 'A Claude connector that turns your digital downloads into draft Etsy listings.',
-  description:
-    'A custom connector for Claude that creates draft Etsy listings from a chat. Claude hands you a signed upload link, you add your download files and pick listing photos, and Claude writes the title, description and tags, then creates the draft in your shop. Mockup photos are rendered in the browser from your design, and nothing goes live until you publish on Etsy.',
-  year: 2026,
-  role: 'Solo Developer',
-  projectType: 'Personal Project',
-  tags: ['TypeScript', 'Cloudflare Workers', 'MCP', 'Etsy API'],
-  homeImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/etsy-listing-connector/EtsyConnectorOne.jpg',
-  coverImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/etsy-listing-connector/EtsyConnectorOne.jpg',
-  gallery: ['https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/etsy-listing-connector/EtsyConnectorTwo.jpg'],
-  links: [{ label: 'View code on GitHub', url: 'https://github.com/Lisamarie73187/etsy-listing-connector' }],
-  techStack: [
-    { name: 'TypeScript + Hono' },
-    { name: 'Cloudflare Workers' },
-    { name: 'Model Context Protocol (MCP) server with OAuth' },
-    { name: 'Cloudflare Durable Objects, KV and R2' },
-    { name: 'Etsy Open API v3 (OAuth 2.0 + PKCE)' },
-    { name: 'Canvas + pdf.js for in-browser mockups' },
-    { name: 'Vitest in the Workers runtime + GitHub Actions CI' },
-  ],
-  features: [
-    {
-      title: 'Chat-Driven Listings',
-      description:
-        'Start a listing by asking Claude. Eight MCP tools cover upload links, category search, and creating, updating, listing and deleting drafts, all inside the conversation.',
-    },
-    {
-      title: 'Browser Upload Page',
-      description:
-        'Add up to five download files, choose the design page used for photos, and pick which listing photos to include. Links are HMAC-signed and expire after 24 hours.',
-    },
-    {
-      title: 'In-Browser Mockups',
-      description:
-        'Photos of your design framed on a wall, on a desk and on a tablet, plus a "what\'s included" card, are drawn with canvas in the browser, so the Worker needs no image library.',
-    },
-    {
-      title: 'AI-Written Copy',
-      description:
-        'Claude looks at the design and writes the title, description and tags, picks a category, and shows everything for approval first. Etsy\'s length and character rules are checked again in code before anything is sent.',
-    },
-    {
-      title: 'Safety',
-      description:
-        'Listings are created as drafts, and updates and deletes check that the listing is still a draft in your shop. If a photo or file fails to attach, the half-made draft is removed. Access is locked to the first account that signs in.',
-    },
-    {
-      title: 'Durable State',
-      description:
-        'Durable Objects refresh Etsy\'s rotating tokens one request at a time and stop two requests from creating duplicate listings.',
-    },
-    {
-      title: 'Tested Worker',
-      description:
-        'Tests run inside the Workers runtime against local Durable Objects, KV and R2 with Etsy faked, and CI runs them on pushes to main and on pull requests.',
     },
   ],
 }
