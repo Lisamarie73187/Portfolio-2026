@@ -79,3 +79,57 @@ export interface SocialLink {
   label: string;
   href: string;
 }
+
+export interface ProjectPageBullet {
+  title: string;
+  description: string;
+}
+
+export interface ProjectPageImage {
+  src: string;
+  alt: string;
+  /** Intrinsic pixel size; lets the browser reserve space before the image loads. */
+  width?: number;
+  height?: number;
+}
+
+export interface ProjectPageFact {
+  label: string;
+  value: string;
+}
+
+/** One column of a side-by-side block: prose, a titled list, or both. */
+export interface ProjectPageColumn {
+  heading: string;
+  paragraphs?: string[];
+  items?: ProjectPageBullet[];
+}
+
+export interface ProjectPageSection {
+  heading: string;
+  paragraphs: string[];
+  /** Optional titled list shown after the paragraphs. */
+  bullets?: ProjectPageBullet[];
+  /** Optional images shown after the text (or beside the bullets in a split layout). */
+  images?: ProjectPageImage[];
+  /** "split" puts the bullets in a single column with the images beside them on wide screens. */
+  layout?: 'split';
+}
+
+/** Extra content for a project's in-depth page. Title, tags, role, links etc. come from `Project`. */
+export interface ProjectPageContent {
+  slug: string;
+  /** Large page headline, e.g. "Turning a PDF into a draft listing". */
+  headline: string;
+  /** One or two sentences under the headline. */
+  intro: string;
+  /** Optional images shown side by side in the header, under the link buttons. */
+  headerImages?: ProjectPageImage[];
+  /** Optional summary bar under the header images, e.g. Role / Status / Running cost. */
+  facts?: ProjectPageFact[];
+  /** Optional technologies shown as chips under a "Built with" heading. */
+  builtWith?: string[];
+  sections: ProjectPageSection[];
+  /** Optional side-by-side columns shown after the sections, e.g. "Where it landed" / "What I'd change next". */
+  columns?: ProjectPageColumn[];
+}
