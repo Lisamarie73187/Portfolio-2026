@@ -120,7 +120,7 @@ export const projects: Project[] = [
     {
       title: 'Durable State',
       description:
-        'Durable Objects refresh Etsy\'s rotating tokens one request at a time and stop two requests from creating duplicate listings.',
+        'Durable Objects keep Etsy\'s rotating tokens in one place and share a single refresh between overlapping requests, and they stop two requests from creating duplicate listings.',
     },
     {
       title: 'Tested Worker',

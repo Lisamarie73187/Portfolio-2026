@@ -40,6 +40,8 @@ export const etsyListingConnectorPage: ProjectPageContent = {
     'Cloudflare R2',
     'Cloudflare KV',
     'HTML Canvas',
+    'Vitest',
+    'GitHub Actions',
   ],
   sections: [
     {
@@ -116,7 +118,7 @@ export const etsyListingConnectorPage: ProjectPageContent = {
         {
           title: 'Durable Objects for changing state',
           description:
-            'Etsy replaces the refresh token every time it is used, and KV can serve a stale copy for a minute. One object per user refreshes tokens one request at a time, and one object per upload stops two requests from creating two listings.',
+            'Etsy replaces the refresh token every time it is used, and KV can serve a stale copy for a minute. One object per user keeps the token and shares a single in-progress refresh between overlapping requests, and one object per upload stops two requests from creating two listings.',
         },
         {
           title: 'No half-made listings',
@@ -133,8 +135,9 @@ export const etsyListingConnectorPage: ProjectPageContent = {
     {
       heading: 'Under the hood',
       paragraphs: [
-        'Claude talks to the Worker over MCP with OAuth, and the Worker talks to Etsy over OAuth 2.0 with PKCE. State is split by how it changes: R2 holds the download files and photos, Durable Objects hold Etsy tokens, upload records and MCP sessions, and KV holds OAuth grants and the category cache.',
+        'Claude talks to the Worker over MCP with OAuth, and the Worker talks to Etsy over OAuth 2.0 with PKCE. State is split by how it changes: R2 holds the download files and photos, Durable Objects hold Etsy tokens, upload records and MCP sessions, and KV holds OAuth grants, the category cache and which Etsy account owns the connector.',
         'Claude gets eight tools: make an upload link, read an upload, search categories, get the shop, and create, update, list and delete drafts.',
+        'Tests run inside the Workers runtime with Etsy faked, and GitHub Actions runs them on pushes to main and on pull requests.',
       ],
       images: [
         {
@@ -157,7 +160,7 @@ export const etsyListingConnectorPage: ProjectPageContent = {
         {
           title: 'Instructions are not enforcement',
           description:
-            "Telling Claude Etsy's limits was not enough on its own, so the Worker checks the same rules again before anything is sent.",
+            'Claude can get limits wrong, so the Worker checks the same rules again before anything is sent.',
         },
         {
           title: 'Cloudflare Workers',
@@ -167,7 +170,7 @@ export const etsyListingConnectorPage: ProjectPageContent = {
         {
           title: 'Durable Objects',
           description:
-            "For state that changes, like Etsy's rotating refresh token and upload records. One object handles one user or upload at a time, so two requests can't race each other.",
+            "For state that changes, like Etsy's rotating refresh token and upload records. Each user or upload has one consistent copy. Requests can still overlap while waiting on Etsy, so the refresh is shared between them.",
         },
         {
           title: 'R2',
@@ -177,7 +180,7 @@ export const etsyListingConnectorPage: ProjectPageContent = {
         {
           title: 'KV',
           description:
-            "Good for data that is read often and rarely changes, like OAuth grants and the category cache. It can serve a stale copy for a minute, so it isn't the place for tokens.",
+            "Good for data that is read often and rarely changes, like OAuth grants, the category cache and which Etsy account owns the connector. It can serve a stale copy for a minute, so it isn't the place for tokens.",
         },
       ],
     },
