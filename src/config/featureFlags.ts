@@ -4,5 +4,5 @@
  */
 export const featureFlags = {
   /** Shows the in-depth project page (src/pages/ProjectPage) for projects that have content. */
-  newProjectPages: false,
+  newProjectPages: true,
 };
