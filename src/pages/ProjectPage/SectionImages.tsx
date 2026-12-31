@@ -10,7 +10,12 @@ export interface SectionImagesProps {
 export const SectionImages = ({ images, sizes }: SectionImagesProps) => (
   <div className="space-y-4">
     {images.map((image) => (
-      <div key={image.src} className="overflow-hidden rounded-2xl border border-ink/10">
+      <div
+        key={image.src}
+        className={`overflow-hidden rounded-2xl border border-ink/10 ${
+          image.compact ? 'mx-auto max-w-4xl' : ''
+        }`}
+      >
         <img
           src={optimizedSrc(image.src)}
           srcSet={optimizedSrcSet(image.src)}

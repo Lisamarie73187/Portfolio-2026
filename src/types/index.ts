@@ -91,6 +91,8 @@ export interface ProjectPageImage {
   /** Intrinsic pixel size; lets the browser reserve space before the image loads. */
   width?: number;
   height?: number;
+  /** Renders narrower than the full content width, centered. For diagrams that read fine smaller. */
+  compact?: boolean;
 }
 
 export interface ProjectPageFact {

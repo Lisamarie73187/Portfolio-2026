@@ -148,42 +148,6 @@ export const etsyListingConnectorPage: ProjectPageContent = {
         },
       ],
     },
-    {
-      heading: 'What I learned',
-      paragraphs: [],
-      bullets: [
-        {
-          title: 'How an MCP server is set up',
-          description:
-            'An MCP server is a set of tools Claude can call, each with a name and a typed input. The server exposes them at one URL, you add that URL in Claude as a custom connector, and you sign in once through OAuth.',
-        },
-        {
-          title: 'Instructions are not enforcement',
-          description:
-            'Claude can get limits wrong, so the Worker checks the same rules again before anything is sent.',
-        },
-        {
-          title: 'Cloudflare Workers',
-          description:
-            'The whole connector is one Worker. Deploying is a single command, secrets are set with Wrangler, and a personal tool stays within the free tier.',
-        },
-        {
-          title: 'Durable Objects',
-          description:
-            "For state that changes, like Etsy's rotating refresh token and upload records. Each user or upload has one consistent copy. Requests can still overlap while waiting on Etsy, so the refresh is shared between them.",
-        },
-        {
-          title: 'R2',
-          description:
-            'Stores the uploaded download files and listing photos. Cloudflare asks for a payment method before turning it on, even on the free tier.',
-        },
-        {
-          title: 'KV',
-          description:
-            "Good for data that is read often and rarely changes, like OAuth grants, the category cache and which Etsy account owns the connector. It can serve a stale copy for a minute, so it isn't the place for tokens.",
-        },
-      ],
-    },
   ],
   columns: [
     {
