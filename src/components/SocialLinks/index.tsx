@@ -26,7 +26,7 @@ const icons: Record<string, ReactNode> = {
   ),
 };
 
-/** Matches a social link's label to an icon by its leading brand name (e.g. "GitHub (Work)" → GitHub icon). */
+/** Matches a social link's label to an icon by its leading brand name (e.g. "GitHub (Personal)" → GitHub icon). */
 const iconFor = (label: string): ReactNode => {
   const brand = Object.keys(icons).find((key) => label.startsWith(key));
   return brand ? icons[brand] : <span className="text-sm font-medium">{label}</span>;

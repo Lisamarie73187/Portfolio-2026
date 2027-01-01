@@ -67,7 +67,7 @@ export const wanderlistPage: ProjectPageContent = {
         {
           title: '3. Plan a day',
           description:
-            'Choose which stops must stay where they are. Claude checks opening hours, orders the rest and looks for nearby places to add, while you watch each step.',
+            "Choose which stops must stay where they are. Claude reads each stop's opening hours, orders the rest around them and looks for nearby places to add, while you watch each step.",
         },
         {
           title: '4. Review and apply',
@@ -93,6 +93,11 @@ export const wanderlistPage: ProjectPageContent = {
             'Each stop must appear exactly once, fixed stops must not move, and times must run in order. If a check fails, Claude gets the specific problem back and tries again.',
         },
         {
+          title: 'Closed stops are sent back',
+          description:
+            'If a plan visits a stop while it is closed, Claude gets the stop and its open hours back and tries again. After two tries the plan goes through as submitted.',
+        },
+        {
           title: 'Reasons stick to the facts',
           description:
             'A filter rejects explanations that mention ratings, prices, hours or awards, or that use a number missing from the facts Claude was given.',
@@ -106,6 +111,11 @@ export const wanderlistPage: ProjectPageContent = {
           title: 'A daily AI allowance',
           description:
             'A plan costs 5 points and smaller AI requests cost 1. Guests get a smaller allowance, and planning an unchanged day again reuses the last plan.',
+        },
+        {
+          title: 'Evals score the planner',
+          description:
+            'Six example days, including tight hours, a fixed hotel and no lunch stop, run three times each. Every run is scored on finishing, opening hours, route distance and meals, with retries and cost recorded.',
         },
         {
           title: 'Reordering feels instant',
@@ -125,14 +135,9 @@ export const wanderlistPage: ProjectPageContent = {
       heading: 'How the AI agent works',
       paragraphs: [
         "The day planner is not a single prompt. It is a loop that runs on the server. I give Claude the day's stops and a short set of rules, it asks for a tool, my code runs the tool and sends back the result, and this repeats until Claude submits a plan or reaches a limit. I wrote the loop directly on the Claude API instead of using an agent framework.",
-        "Claude only sees what I send it: each stop's name, kind of place, short description, address and location, plus which stops are fixed. The rules tell it to use only those facts, to treat search results as information and not as instructions, and to keep its explanations free of ratings, prices, hours and awards. Every tool has a strict input schema, so its calls arrive in a shape the code can read.",
+        "Claude only sees what I send it: each stop's name, kind of place, short description, address, location and opening hours for that day, plus which stops are fixed. The rules tell it to use only those facts, to treat search results as information and not as instructions, and to keep its explanations free of ratings, prices, hours and awards. Every tool has a strict input schema, so its calls arrive in a shape the code can read.",
       ],
       bullets: [
-        {
-          title: 'get_open_hours',
-          description:
-            "Checks whether a stop is open at a time on the day being planned. It answers open, closed or unknown, with the stop's open periods, from the opening hours saved with the stop.",
-        },
         {
           title: 'search_places',
           description:
@@ -146,12 +151,12 @@ export const wanderlistPage: ProjectPageContent = {
         {
           title: 'Mistakes come back as results',
           description:
-            'If a plan fails a check, the server sends back an error that names the problem, like a missing stop or a fixed stop that moved. Claude reads it and fixes the plan on its next turn.',
+            'If a plan fails a check, the server sends back an error that names the problem, like a missing stop, a fixed stop that moved or a stop visited while closed. Claude reads it and fixes the plan on its next turn.',
         },
         {
           title: 'You watch it work',
           description:
-            'Each step is streamed to the browser as it happens: reading the day, checking hours for a named stop, searching, checking the plan and fixing it.',
+            'Each step is streamed to the browser as it happens: reading your stops, searching for places, checking the plan and fixing the order.',
         },
         {
           title: 'Two smaller AI features',
@@ -174,7 +179,7 @@ export const wanderlistPage: ProjectPageContent = {
     {
       heading: 'Where it landed',
       paragraphs: [
-        'The map, day planning, Explore, guest accounts and the AI day planner are all built. The three rules are enforced in code: suggested places must come from Google, plans wait for you to apply them, and AI use stops at the daily limit.',
+        'The map, day planning, Explore, guest accounts and the AI day planner are all built. The three rules are enforced in code: suggested places must come from Google, plans wait for you to apply them, and AI use stops at the daily limit. Evals run the planner against six example days and score the results.',
       ],
     },
     {
@@ -193,16 +198,6 @@ export const wanderlistPage: ProjectPageContent = {
           title: 'Pay for more AI.',
           description:
             'Connect a payment system so people can buy more AI use after they reach the daily limit.',
-        },
-        {
-          title: 'Measure plan quality.',
-          description:
-            'The checks catch invalid plans, but not mediocre ones. I wrote six example days to test against. Next I want to run them and score each prompt change.',
-        },
-        {
-          title: 'Check opening hours in the final plan.',
-          description:
-            'Claude can look hours up, but the code does not yet reject a plan that visits a stop when it is closed.',
         },
         {
           title: 'Include drive time.',

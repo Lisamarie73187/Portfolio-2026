@@ -53,20 +53,50 @@ export const resume: ResumeData = {
   ],
   skills: [
     {
-      label: 'Frontend',
-      skills: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'HTML5', 'CSS', 'React Native', 'Vite', 'TanStack Query', 'Redux Toolkit'],
+      label: 'Languages',
+      skills: ['TypeScript', 'JavaScript', 'Kotlin', 'SQL'],
     },
     {
-      label: 'UI & Design',
-      skills: ['Tailwind CSS', 'Sass', 'Responsive Design', 'Figma', 'Design Systems', 'Storybook'],
+      label: 'Frontend Development',
+      skills: ['React', 'Next.js', 'React Native', 'Redux Toolkit', 'TanStack Query', 'Mapbox'],
     },
     {
-      label: 'Backend & Testing',
-      skills: ['Node.js', 'REST APIs', 'PostgreSQL', 'Jest', 'Vitest', 'Playwright', 'Git', 'CI/CD'],
+      label: 'Backend & APIs',
+      skills: ['Node.js', 'Express', 'Spring Boot', 'REST APIs', 'GraphQL', 'PostgreSQL', 'Kafka'],
     },
     {
-      label: 'AI & Development',
-      skills: ['Cursor', 'Claude Code', 'AI Skills', 'Agentic Workflows'],
+      label: 'AI & Developer Tools',
+      skills: [
+        'Claude Code',
+        'Cursor',
+        'AI Skills',
+        'Agentic Workflows',
+        'Git',
+        'CI/CD',
+        'AWS',
+        'Datadog',
+      ],
+    },
+    {
+      label: 'Testing & Quality',
+      skills: [
+        'Jest',
+        'Vitest',
+        'React Testing Library',
+        'Playwright',
+        'Unit & Integration Testing',
+      ],
+    },
+    {
+      label: 'Design Systems & UI',
+      skills: [
+        'Design Systems',
+        'Component Libraries',
+        'Storybook',
+        'Tailwind CSS',
+        'Sass',
+        'Figma',
+      ],
     },
   ],
   education: [

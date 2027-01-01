@@ -3,68 +3,74 @@ import type { Project } from '@/types';
 export const projects: Project[] = [
   {
     slug: 'wanderlist',
-    title: 'WanderList',
-    tagline: 'AI-assisted trip planning with a live map, built for real travel.',
+    title: 'WanderList 2.0',
+    tagline: 'A trip planner where the list and the map stay in step, with an AI agent that checks its work.',
     description:
-      'A full-stack travel itinerary app for planning multi-day trips: drag-and-drop scheduling, a live Mapbox view with driving routes, shared/collaborative trips, budget splitting, and an AI-powered discovery panel that suggests real places using Google Places data, ranked and explained by an LLM.',
+      'The second version of WanderList, rebuilt on Next.js. Add real places from Google, drag them into color-coded days with the map updating alongside, and ask Claude to reorder a day and suggest nearby places. The day planner is a small agent whose output is checked in code, with hard limits on turns, time and daily AI use.',
     year: 2026,
     role: 'Solo developer',
     projectType: 'Personal Project',
-    tags: ['React', 'TypeScript', 'Vite', 'Supabase', 'Mapbox', 'AI SDK'],
+    tags: ['Next.js', 'TypeScript', 'Claude API', 'React', 'Supabase', 'Mapbox'],
     links: [
-      { label: 'Visit live site', url: 'https://www.wanderlist.dev/' },
-      { label: 'View code on GitHub', url: 'https://github.com/Lisamarie73187/Wanderlist' },
+      { label: 'View code on GitHub', url: 'https://github.com/Lisamarie73187/wanderList2.0' },
     ],
-    homeImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/wanderlist/thumbnail.jpg',
-    coverImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/wanderlist/thumbnail.jpg',
-    gallery: ['https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/wanderlist/wanderlistFeatureOne.jpg', 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/wanderlist/WanderlistTwo.jpg'],
+    homeImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/wanderlist-2/thumbnail.jpg',
+    coverImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/wanderlist-2/thumbnail.jpg',
+    gallery: [],
     techStack: [
       {
-        name: 'React 19 + TypeScript (strict)',
+        name: 'Next.js 16 (App Router) + React 19 + TypeScript',
+        description: 'Server routes call Google Places and Claude, so those API keys never reach the browser.',
       },
       {
-        name: 'Vite + Vercel serverless functions',
+        name: 'Claude API (Claude Haiku)',
+        description: 'Powers the day planner, a tool loop written directly on the API, plus place suggestions and short reasons.',
       },
       {
         name: 'Supabase (Postgres + Auth)',
+        description: 'Stores trips and handles sign-in, including anonymous guest accounts that upgrade in place.',
       },
       {
         name: 'Mapbox GL JS',
-      },
-      {
-        name: 'Vercel AI SDK + AI Gateway',
+        description: 'Draws the map and pins, and provides driving routes and drive times.',
       },
       {
         name: 'Google Places API',
+        description: 'Source of every place, so suggestions are real and can be checked.',
       },
       {
-        name: 'Drag-and-drop via @hello-pangea/dnd',
+        name: 'TanStack Query + dnd-kit',
+        description: 'Server state with optimistic updates, and drag-and-drop by mouse, touch or keyboard.',
+      },
+      {
+        name: 'Vitest + React Testing Library + Storybook',
+        description: 'More than 800 tests, including the agent loop and the checks on its output, plus component stories.',
       },
     ],
     features: [
       {
-        title: 'AI-Powered Discovery',
-        description: 'An "Explore" panel with AI-generated category cards tailored to your specific destination (best attractions, local favorites, hikes) plus free-text search ("a quiet coffee shop near Day 2"). Built using generateObject with Zod-validated structured output, routed through Vercel AI Gateway to Claude, and grounded in Google Places results to prevent hallucinated recommendations.',
+        title: 'AI Day Planner',
+        description: 'Claude checks opening hours, orders the stops and looks for nearby places to add. Each step streams to the screen, and nothing changes until you apply the plan.',
       },
       {
-        title: 'Drag-and-Drop Itinerary',
-        description: 'Reorder places within a day or move them across days, with live driving time/distance estimates between stops and overnight hop distances shown between days.',
+        title: 'Checked in Code',
+        description: 'Suggested places must come from a Google search result, each stop must appear exactly once, and fixed stops cannot move. A failed check goes back to Claude to fix.',
       },
       {
-        title: 'Live Collaborative Trips',
-        description: 'Invite collaborators by email, shared editing with optimistic updates, per-place comment threads, and a budget splitting view that settles up who owes whom.',
+        title: 'Explore',
+        description: 'Claude suggests four kinds of things to do in the part of the map you are looking at, and Google finds the places.',
       },
       {
-        title: 'Interactive Map',
-        description: 'Day by day color coded pins, toggleable driving route overlays, and a floating AI suggestion layer with its own pins.',
+        title: 'Map and List in Step',
+        description: 'Each day has its own color, and each stop has the same number on its card and its pin. Reordering updates instantly and rolls back if the save fails.',
       },
       {
-        title: 'Guest Mode',
-        description: 'Build a full itinerary without creating an account first; save it to a real account only when you\'re ready.',
+        title: 'Guest Accounts',
+        description: 'Start planning without signing up. A guest is an anonymous Supabase user, and signing up upgrades that same user.',
       },
       {
-        title: 'Place Rankings',
-        description: 'Rate places you\'ve added to help a group converge on a final plan, visible to every collaborator.',
+        title: 'Daily AI Allowance',
+        description: 'Each user gets a daily allowance of AI points, and an unchanged day reuses its last plan instead of spending more.',
       },
     ],
   },
@@ -126,83 +132,6 @@ export const projects: Project[] = [
       title: 'Tested Worker',
       description:
         'Tests run inside the Workers runtime against local Durable Objects, KV and R2 with Etsy faked, and CI runs them on pushes to main and on pull requests.',
-    },
-  ],
-},
-{
-  slug: 'open-mind-chat',
-  title: 'Open Mind Chat',
-  tagline: 'A supportive space to reflect, chat, and check in with yourself.',
-  description:
-    'A mental wellness platform with a React Native mobile app, web chat bot, and a Next.js web companion that serves as its backend. Users talk through good and bad days with an AI companion ("AMI"), check in on their mood daily, and keep a private journal, wrapped in a warm, calming, non-judgmental design.',
-  year: 2024,
-  role: 'Solo Designer & Developer',
-  projectType: 'Personal Project',
-  tags: ['React Native', 'React','TypeScript', 'Next.js', 'OpenAI'],
-  coverImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/OpenMindChat/PSMainImage.jpg',
-  gallery: ['https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/OpenMindChat/charsupport.jpg', 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/OpenMindChat/moodtrackingJournal.jpg'],
-  techStack: [
-    {
-      name: 'React Native',
-    },
-     {
-      name: 'React 19 + TypeScript',
-    },
-    {
-      name: 'React Navigation',
-    },
-    {
-      name: 'React Native Reanimated',
-    },
-    {
-      name: 'Next.js',
-    },
-    {
-      name: 'OpenAI API',
-    },
-    {
-      name: 'MongoDB',
-    },
-    {
-      name: 'Firebase Auth',
-    },
-    {
-      name: 'React Query',
-    },
-    {
-      name: 'Tailwind CSS',
-    },
-  ],
-  features: [
-    {
-      title: 'AI Companion Chat',
-      description:
-        'Talk through good and bad days with "AMI," an AI friend that offers supportive, conversational mental-health check-ins.',
-    },
-    {
-      title: 'Animated, Human Chat Experience',
-      description:
-        'Animated message bubbles and a typing indicator with an avatar make conversations feel warm and responsive.',
-    },
-    {
-      title: 'Daily Mood Check-Ins',
-      description:
-        'Quick emotion buttons — Happy, Sad, Angry, Anxious — let users log how they feel each day from a personalized home space.',
-    },
-    {
-      title: 'Private Journaling',
-      description:
-        'A simple space to write and revisit personal entries to document thoughts and track progress over time.',
-    },
-    {
-      title: 'Companion Web App & Backend',
-      description:
-        'A Next.js web app that mirrors the chat experience in the browser and serves as the shared backend — exposing chat, user, and OpenAI endpoints backed by MongoDB and Firebase Auth.',
-    },
-    {
-      title: 'Calming, Friendly Design',
-      description:
-        'Soft backgrounds, rounded cards, and a gentle color palette create a safe, non-judgmental feel.',
     },
   ],
 },
@@ -285,57 +214,79 @@ export const projects: Project[] = [
   ],
   },
 {
-  slug: 'gyft',
-  title: 'Gyft',
-  tagline: 'Pregnancy tracking with a conversational AI chat and a Bluetooth-connected activity pendant.',
+  slug: 'open-mind-chat',
+  title: 'Open Mind Chat',
+  tagline: 'A supportive space to reflect, chat, and check in with yourself.',
   description:
-    'A pregnancy-tracking app pairing nutrition and wearable fitness data with a Bluetooth-connected pendant that encouraged daily activity, plus a Dialogflow-powered chat interface for logging data by text. Built from scratch with a four-person team and shipped to the App Store; no longer available.',
-  year: '2018',
-  projectType: 'Work',
-  role: 'Software Engineer',
-  tags: ['React Native', 'TypeScript', 'MobX', 'Node.js'],
-  homeImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/gyft/Gyft%2Bthumn.jpg',
-  coverImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/gyft/Gyft%2Bthumn.jpg',
-  gallery: ['https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/gyft/GyftFetaures.jpg','https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/gyft/GyftChat.jpg'],
+    'A mental wellness platform with a React Native mobile app, web chat bot, and a Next.js web companion that serves as its backend. Users talk through good and bad days with an AI companion ("AMI"), check in on their mood daily, and keep a private journal, wrapped in a warm, calming, non-judgmental design.',
+  year: 2024,
+  role: 'Solo Designer & Developer',
+  projectType: 'Personal Project',
+  tags: ['React Native', 'React','TypeScript', 'Next.js', 'OpenAI'],
+  coverImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/OpenMindChat/PSMainImage.jpg',
+  gallery: ['https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/OpenMindChat/charsupport.jpg', 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/OpenMindChat/moodtrackingJournal.jpg'],
   techStack: [
     {
       name: 'React Native',
     },
-    {
-      name: 'TypeScript',
+     {
+      name: 'React 19 + TypeScript',
     },
     {
-      name: 'MobX',
+      name: 'React Navigation',
     },
     {
-      name: 'Node.js',
+      name: 'React Native Reanimated',
     },
     {
-      name: 'Google Dialogflow',
+      name: 'Next.js',
     },
     {
-      name: 'Photoshop',
+      name: 'OpenAI API',
     },
     {
-      name: 'Illustrator',
+      name: 'MongoDB',
+    },
+    {
+      name: 'Firebase Auth',
+    },
+    {
+      name: 'React Query',
+    },
+    {
+      name: 'Tailwind CSS',
     },
   ],
   features: [
     {
-      title: 'Conversational Interface',
-      description: "Used Google's Dialogflow to let users track pregnancy and health data naturally through text chat.",
+      title: 'AI Companion Chat',
+      description:
+        'Talk through good and bad days with "AMI," an AI friend that offers supportive, conversational mental-health check-ins.',
     },
     {
-      title: 'Nutrition Tracking',
-      description: 'Enabled easy logging of meals, water intake, and pregnancy cravings, and highlighted the essential nutrients needed during pregnancy.',
+      title: 'Animated, Human Chat Experience',
+      description:
+        'Animated message bubbles and a typing indicator with an avatar make conversations feel warm and responsive.',
     },
     {
-      title: 'Activity Monitoring',
-      description: 'Synthesized data from a Bluetooth-connected pendant and wearable fitness trackers to monitor daily physical movement and encourage staying active.',
+      title: 'Daily Mood Check-Ins',
+      description:
+        'Quick emotion buttons — Happy, Sad, Angry, Anxious — let users log how they feel each day from a personalized home space.',
     },
     {
-      title: 'Location Services',
-      description: 'Helped users find healthy, nearby restaurant options that fit their nutritional needs.',
+      title: 'Private Journaling',
+      description:
+        'A simple space to write and revisit personal entries to document thoughts and track progress over time.',
+    },
+    {
+      title: 'Companion Web App & Backend',
+      description:
+        'A Next.js web app that mirrors the chat experience in the browser and serves as the shared backend — exposing chat, user, and OpenAI endpoints backed by MongoDB and Firebase Auth.',
+    },
+    {
+      title: 'Calming, Friendly Design',
+      description:
+        'Soft backgrounds, rounded cards, and a gentle color palette create a safe, non-judgmental feel.',
     },
   ],
 },
@@ -408,5 +359,60 @@ export const projects: Project[] = [
       description: 'Bridged React Native to native Swift and Kotlin modules where platform APIs were needed, with Redux managing cart, session, and checkout state across the app.',
     },
   ],
-}
+},
+{
+  slug: 'gyft',
+  title: 'Gyft',
+  tagline: 'Pregnancy tracking with a conversational AI chat and a Bluetooth-connected activity pendant.',
+  description:
+    'A pregnancy-tracking app pairing nutrition and wearable fitness data with a Bluetooth-connected pendant that encouraged daily activity, plus a Dialogflow-powered chat interface for logging data by text. Built from scratch with a four-person team and shipped to the App Store; no longer available.',
+  year: '2018',
+  projectType: 'Work',
+  role: 'Software Engineer',
+  tags: ['React Native', 'TypeScript', 'MobX', 'Node.js'],
+  homeImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/gyft/Gyft%2Bthumn.jpg',
+  coverImage: 'https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/gyft/Gyft%2Bthumn.jpg',
+  gallery: ['https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/gyft/GyftFetaures.jpg','https://5tnfvadd5pltgapk.public.blob.vercel-storage.com/gyft/GyftChat.jpg'],
+  techStack: [
+    {
+      name: 'React Native',
+    },
+    {
+      name: 'TypeScript',
+    },
+    {
+      name: 'MobX',
+    },
+    {
+      name: 'Node.js',
+    },
+    {
+      name: 'Google Dialogflow',
+    },
+    {
+      name: 'Photoshop',
+    },
+    {
+      name: 'Illustrator',
+    },
+  ],
+  features: [
+    {
+      title: 'Conversational Interface',
+      description: "Used Google's Dialogflow to let users track pregnancy and health data naturally through text chat.",
+    },
+    {
+      title: 'Nutrition Tracking',
+      description: 'Enabled easy logging of meals, water intake, and pregnancy cravings, and highlighted the essential nutrients needed during pregnancy.',
+    },
+    {
+      title: 'Activity Monitoring',
+      description: 'Synthesized data from a Bluetooth-connected pendant and wearable fitness trackers to monitor daily physical movement and encourage staying active.',
+    },
+    {
+      title: 'Location Services',
+      description: 'Helped users find healthy, nearby restaurant options that fit their nutritional needs.',
+    },
+  ],
+},
 ];

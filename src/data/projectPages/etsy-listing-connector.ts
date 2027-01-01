@@ -160,9 +160,9 @@ export const etsyListingConnectorPage: ProjectPageContent = {
       heading: "What I'd change next",
       items: [
         {
-          title: 'Close the setup gap.',
+          title: 'Set the owner at deploy time.',
           description:
-            'The first Etsy account to sign in owns the connection, so a fresh deploy is open until I connect.',
+            'Access belongs to the first Etsy account that signs in. Setting the owner during deploy would remove the dependence on who connects first.',
         },
         {
           title: 'Clean up old files.',

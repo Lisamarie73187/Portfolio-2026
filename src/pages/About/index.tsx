@@ -6,7 +6,7 @@ import { resume } from '@/data/resume';
 export const About = () => (
   <PageTransition>
     <section className="mx-auto max-w-4xl px-6 py-12 sm:py-20">
-      <SectionHeading eyebrow="About" title="Hi, I'm Lisa" align="left" />
+      <SectionHeading eyebrow="About" title="Hi, I'm Lisa" align="left" as="h1" />
 
       <div className="mt-8 grid gap-8 sm:grid-cols-[320px_minmax(0,1fr)] sm:items-start">
         <img
@@ -30,7 +30,7 @@ I feel incredibly fortunate to have built a career around something I genuinely 
       </div>
 
       <div className="mt-12">
-        <h3 className="mb-4 font-display text-xl font-bold text-ink">What I work with</h3>
+        <h2 className="mb-4 font-display text-xl font-bold text-ink">What I work with</h2>
         <div className="grid gap-6 sm:grid-cols-2">
           {resume.skills.map((group, index) => (
             <ScrollReveal key={group.label} delay={index * 0.06}>

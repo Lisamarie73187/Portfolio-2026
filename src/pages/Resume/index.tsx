@@ -7,14 +7,14 @@ export const Resume = () => (
   <PageTransition>
     <section className="mx-auto max-w-3xl px-6 py-12 sm:py-20">
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-        <SectionHeading eyebrow="Resume" title="Experience & skills" align="left" />
+        <SectionHeading eyebrow="Resume" title="Experience & skills" align="left" as="h1" />
         <Button href={resume.pdfUrl}>Download PDF ↓</Button>
       </div>
 
       <p className="mt-8 text-base leading-relaxed text-muted">{resume.summary}</p>
 
       <div className="mt-12">
-        <h3 className="mb-6 font-display text-xl font-bold text-ink">Experience</h3>
+        <h2 className="mb-6 font-display text-xl font-bold text-ink">Experience</h2>
         <div className="space-y-8 border-l border-ink/10 pl-6">
           {resume.experience.map((job) => (
             <div key={`${job.company}-${job.period}`} className="relative">
@@ -40,7 +40,7 @@ export const Resume = () => (
       </div>
 
       <div className="mt-12">
-        <h3 className="mb-4 font-display text-xl font-bold text-ink">Skills</h3>
+        <h2 className="mb-4 font-display text-xl font-bold text-ink">Skills</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           {resume.skills.map((group) => (
             <div key={group.label}>
@@ -54,7 +54,7 @@ export const Resume = () => (
       </div>
 
       <div className="mt-12">
-        <h3 className="mb-4 font-display text-xl font-bold text-ink">Education</h3>
+        <h2 className="mb-4 font-display text-xl font-bold text-ink">Education</h2>
         {resume.education.map((entry) => (
           <div key={entry.school} className="flex flex-wrap items-baseline justify-between gap-2">
             <p className="font-medium text-ink">
@@ -67,7 +67,7 @@ export const Resume = () => (
 
       {resume.volunteer && resume.volunteer.length > 0 && (
         <div className="mt-12">
-          <h3 className="mb-4 font-display text-xl font-bold text-ink">Volunteer</h3>
+          <h2 className="mb-4 font-display text-xl font-bold text-ink">Volunteer</h2>
           {resume.volunteer.map((entry) => (
             <div key={entry.organization} className="flex flex-wrap items-baseline justify-between gap-2">
               <p className="font-medium text-ink">

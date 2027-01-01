@@ -45,6 +45,14 @@ export const techStack: TechItem[] = [
     ),
   },
   {
+    label: 'Kotlin',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5 text-[#7f52ff]" aria-hidden="true">
+        <path d="M24 24H0V0h24L12 12 24 24Z" />
+      </svg>
+    ),
+  },
+  {
     label: 'AI Tools',
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5 text-primary" aria-hidden="true">
