@@ -199,11 +199,6 @@ export const wanderlistPage: ProjectPageContent = {
           description:
             'Connect a payment system so people can buy more AI use after they reach the daily limit.',
         },
-        {
-          title: 'Include drive time.',
-          description:
-            'Claude orders stops by location. Real drive times only appear after the plan is applied.',
-        },
       ],
     },
   ],
